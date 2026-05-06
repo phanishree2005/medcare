@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare+ - Your Health, Our Priority</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1a6fff;--blue-d:#0047cc;--blue-l:#e8f2ff;
+  --teal:#00b5a3;--teal-d:#007a6e;--teal-l:#e0faf7;
+  --red:#f04e4e;--green:#22c55e;--yellow:#f59e0b;
+  --bg:#f0f6ff;--dark:#0b1a36;--card:#fff;--muted:#6b7a99;--border:#dde8f7;
+}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;overflow-x:hidden;}
+.pg{display:none;}.pg.show{display:block;}
+nav{background:#fff;border-bottom:1px solid var(--border);height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;position:sticky;top:0;z-index:300;box-shadow:0 2px 16px rgba(26,111,255,.06);}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;font-weight:900;}
+.logo-text{font-size:1.25rem;font-weight:700;color:var(--dark);}
+.logo-text b{color:var(--blue);}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nb{background:none;border:none;cursor:pointer;padding:8px 18px;border-radius:8px;font-size:.875rem;font-family:"DM Sans",sans-serif;font-weight:600;color:var(--muted);transition:all .15s;}
+.nb:hover{color:var(--dark);background:var(--blue-l);}
+.nb.on{background:var(--blue);color:#fff;}
+.nb.appt-btn{background:var(--teal);color:#fff;}
+.hero{background:linear-gradient(135deg,#071428 0%,#0d2a5e 55%,#071428 100%);padding:5rem 2.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;min-height:580px;position:relative;overflow:hidden;}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;}
+.hero-glow{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(0,181,163,.15) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,181,163,.15);border:1px solid rgba(0,181,163,.4);color:#4dd9cc;padding:6px 16px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero h1{font-family:"DM Serif Display",serif;font-size:clamp(2.4rem,5vw,3.8rem);color:#fff;line-height:1.1;margin-bottom:1rem;}
+.hero h1 em{font-style:italic;color:#4dd9cc;}
+.hero-sub{color:rgba(255,255,255,.6);font-size:1rem;margin-bottom:2.5rem;line-height:1.8;max-width:480px;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-pri{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;cursor:pointer;padding:14px 32px;border-radius:10px;font-size:1rem;font-weight:700;font-family:"DM Sans",sans-serif;box-shadow:0 4px 20px rgba(26,111,255,.4);transition:transform .15s;}
+.btn-pri:hover{transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:13px 28px;border-radius:10px;font-size:1rem;font-weight:600;font-family:"DM Sans",sans-serif;transition:border-color .15s;}
+.btn-ghost:hover{border-color:#fff;}
+.hero-card{background:rgba(255,255,255,.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;position:relative;z-index:1;}
+.hc-label{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1rem;}
+.hc-stats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.4rem;}
+.hc-stat{background:rgba(255,255,255,.05);border-radius:12px;padding:.9rem 1rem;}
+.hc-num{font-family:"DM Serif Display",serif;font-size:1.8rem;color:#fff;line-height:1;}
+.hc-num span{font-size:1rem;color:#4dd9cc;}
+.hc-lbl{font-size:.68rem;color:rgba(255,255,255,.45);margin-top:3px;font-weight:500;}
+.doc-preview{display:flex;flex-direction:column;gap:.6rem;}
+.dp-item{display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.04);border-radius:10px;padding:.65rem .9rem;}
+.dp-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.dp-name{color:#fff;font-size:.82rem;font-weight:600;}
+.dp-spec{color:rgba(255,255,255,.4);font-size:.7rem;}
+.dp-badge{font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#15803d;margin-left:auto;white-space:nowrap;}
+.stats-strip{background:#fff;border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);}
+.ss{text-align:center;padding:2rem 1rem;border-right:1px solid var(--border);}
+.ss:last-child{border-right:none;}
+.ss-num{font-family:"DM Serif Display",serif;font-size:2.2rem;color:var(--blue);line-height:1;}
+.ss-lbl{font-size:.78rem;color:var(--muted);margin-top:4px;font-weight:500;}
+.section{padding:4rem 2.5rem;}
+.slabel{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:.4rem;}
+.stitle{font-family:"DM Serif Display",serif;font-size:2rem;margin-bottom:.4rem;line-height:1.2;}
+.ssub{color:var(--muted);font-size:.9rem;margin-bottom:2.5rem;}
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1.2rem;}
+.dept{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;text-align:center;cursor:pointer;transition:all .2s;}
+.dept:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,111,255,.12);border-color:var(--blue);}
+.dept-ico{width:52px;height:52px;border-radius:14px;margin:0 auto .9rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.dept-name{font-weight:700;font-size:.9rem;margin-bottom:.3rem;}
+.dept-cnt{font-size:.75rem;color:var(--muted);}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.4rem;}
+.dc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.dc-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,111,255,.1);}
+.dc-img{height:155px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.dc-body{padding:1.1rem;}
+.dc-name{font-weight:700;font-size:.9rem;margin-bottom:.2rem;}
+.dc-spec{font-size:.75rem;color:var(--blue);font-weight:600;margin-bottom:.5rem;}
+.dc-foot{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;}
+.stars{color:var(--yellow);font-weight:700;}
+.bk-btn{background:var(--blue-l);color:var(--blue);border:none;cursor:pointer;padding:5px 13px;border-radius:6px;font-size:.73rem;font-weight:700;font-family:"DM Sans",sans-serif;transition:all .15s;}
+.bk-btn:hover{background:var(--blue);color:#fff;}
+.why-bg{background:linear-gradient(135deg,#071428,#0d2a5e);padding:4rem 2.5rem;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1200px;margin:0 auto;}
+.why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.8rem;transition:background .2s;}
+.why-card:hover{background:rgba(255,255,255,.08);}
+.why-ico{font-size:2rem;margin-bottom:.9rem;display:block;}
+.why-title{color:#fff;font-weight:700;margin-bottom:.4rem;}
+.why-desc{color:rgba(255,255,255,.42);font-size:.8rem;line-height:1.65;}
+.site-footer{background:#050e1e;padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.sf-brand{color:rgba(255,255,255,.5);font-size:.8rem;}
+.sf-brand strong{color:#00b5a3;}
+.auth-bg{min-height:calc(100vh - 68px);background:linear-gradient(135deg,#050e1e,#0a1f3d,#050e1e);display:flex;align-items:center;justify-content:center;padding:2rem;position:relative;overflow:hidden;}
+.auth-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(26,111,255,.07) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;}
+.auth-card{background:#fff;border-radius:24px;padding:2.8rem;width:100%;max-width:440px;position:relative;z-index:1;box-shadow:0 24px 80px rgba(0,0,0,.45);}
+.a-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem;}
+.a-logo .am{width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;font-weight:900;}
+.a-logo .at{font-size:1.1rem;font-weight:700;color:var(--dark);}
+.a-logo .at b{color:var(--blue);}
+.a-title{font-family:"DM Serif Display",serif;font-size:1.8rem;margin-bottom:.3rem;}
+.a-sub{color:var(--muted);font-size:.88rem;margin-bottom:2rem;line-height:1.6;}
+.fl{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.2rem;}
+.fl label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#555;}
+.fi{border:2px solid var(--border);border-radius:10px;padding:12px 16px;font-size:.95rem;font-family:"DM Sans",sans-serif;outline:none;background:#f5f8ff;width:100%;transition:border-color .2s;}
+.fi:focus{border-color:var(--blue);background:#fff;}
+.hint{background:var(--blue-l);border:1px solid #c5d8ff;border-radius:10px;padding:10px 14px;font-size:.8rem;color:#1a4fa8;margin-bottom:1.2rem;}
+.hint strong{color:var(--blue-d);}
+.btn-full{width:100%;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border:none;cursor:pointer;padding:14px;border-radius:10px;font-size:1rem;font-weight:700;font-family:"DM Sans",sans-serif;box-shadow:0 4px 16px rgba(26,111,255,.3);transition:opacity .15s;}
+.btn-full:hover{opacity:.9;}
+.lnk{background:none;border:none;cursor:pointer;color:var(--blue);font-weight:700;font-family:"DM Sans",sans-serif;font-size:.88rem;text-decoration:underline;}
+.a-foot{text-align:center;font-size:.82rem;color:var(--muted);margin-top:1.2rem;}
+.a-div{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;}
+.a-div::before,.a-div::after{content:"";flex:1;height:1px;background:var(--border);}
+.a-div span{color:var(--muted);font-size:.78rem;font-weight:600;}
+.err{background:#fff0f0;border:1px solid #ffb3b3;color:#cc2200;padding:10px 14px;border-radius:10px;font-size:.83rem;margin-bottom:1rem;display:none;font-weight:600;}
+.err.show{display:block;}
+.mfa-info{background:#e0faf7;border:1px solid #9ee8e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem;display:flex;gap:10px;align-items:flex-start;}
+.mfa-info .mii{font-size:1.4rem;}
+.mfa-txt{font-size:.83rem;color:#00574f;line-height:1.6;}
+.mfa-txt strong{display:block;font-size:.88rem;margin-bottom:2px;}
+.otp-row{display:flex;gap:10px;justify-content:center;margin-bottom:1.5rem;}
+.otp-box{width:52px;height:58px;border:2px solid var(--border);border-radius:12px;text-align:center;font-size:1.6rem;font-weight:900;font-family:"DM Sans",sans-serif;background:#f5f8ff;outline:none;transition:border-color .2s;}
+.otp-box:focus{border-color:var(--blue);background:#fff;}
+.resend{text-align:center;font-size:.83rem;color:var(--muted);margin-top:1rem;}
+.dash{padding:2.5rem;max-width:1200px;margin:0 auto;}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;}
+.dg{font-family:"DM Serif Display",serif;font-size:1.9rem;}
+.dg span{color:var(--blue);}
+.dg small{display:block;color:var(--muted);font-size:.8rem;font-family:"DM Sans",sans-serif;font-weight:500;margin-top:4px;}
+.signout{background:none;border:2px solid var(--border);cursor:pointer;padding:8px 22px;border-radius:8px;font-size:.875rem;font-weight:600;font-family:"DM Sans",sans-serif;color:var(--dark);transition:all .15s;}
+.signout:hover{border-color:var(--blue);color:var(--blue);}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2rem;}
+.sc{background:var(--card);border-radius:16px;padding:1.4rem 1.6rem;border:1px solid var(--border);}
+.sc.bl{border-top:3px solid var(--blue);}.sc.tl{border-top:3px solid var(--teal);}.sc.gn{border-top:3px solid var(--green);}.sc.yl{border-top:3px solid var(--yellow);}
+.sc-ic{font-size:1.8rem;margin-bottom:.6rem;}
+.sc-n{font-family:"DM Serif Display",serif;font-size:2rem;line-height:1;}
+.sc-l{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.d-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;}
+.dcard{background:var(--card);border-radius:16px;padding:1.6rem;border:1px solid var(--border);}
+.dcard h3{font-size:.95rem;font-weight:700;margin-bottom:1.2rem;}
+.arow{display:flex;justify-content:space-between;align-items:center;padding:.72rem 0;border-bottom:1px solid var(--border);}
+.arow:last-child{border-bottom:none;}
+.arow-l{display:flex;align-items:center;gap:10px;}
+.arow-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.arow-name{font-weight:700;font-size:.86rem;}
+.arow-t{font-size:.72rem;color:var(--muted);}
+.pill{font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.p-ok{background:#dcfce7;color:#15803d;}.p-td{background:#dbeafe;color:#1d4ed8;}.p-ur{background:#fee2e2;color:#b91c1c;}.p-fw{background:#fef9c3;color:#a16207;}
+.health-panel{background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:16px;padding:1.6rem;color:#fff;position:relative;overflow:hidden;}
+.health-panel::before{content:"";position:absolute;right:-20px;top:-20px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.07);}
+.health-panel h3{font-size:.95rem;font-weight:700;margin-bottom:1rem;opacity:.9;}
+.vitals-g{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem;}
+.vt{background:rgba(255,255,255,.1);border-radius:10px;padding:.75rem;}
+.vt-val{font-family:"DM Serif Display",serif;font-size:1.35rem;color:#fff;line-height:1;}
+.vt-lbl{font-size:.62rem;opacity:.6;margin-top:3px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;}
+.vt-st{font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:999px;margin-top:4px;display:inline-block;}
+.vst-ok{background:rgba(34,197,94,.25);color:#86efac;}.vst-w{background:rgba(245,158,11,.25);color:#fcd34d;}
+.med-btn{background:#fff;color:var(--blue);border:none;cursor:pointer;padding:9px 18px;border-radius:8px;font-weight:700;font-family:"DM Sans",sans-serif;font-size:.83rem;width:100%;margin-top:.2rem;}
+.pr{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.85rem;}
+.pr:last-child{border-bottom:none;}
+.pr-k{color:var(--muted);font-weight:600;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;}
+.pr-v{font-weight:700;text-align:right;}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:3rem 1.5rem 2rem;}.hero-card{display:none;}.why-grid{grid-template-columns:1fr 1fr;}.stats-row{grid-template-columns:1fr 1fr;}.d-grid{grid-template-columns:1fr;}.dept-grid{grid-template-columns:1fr 1fr;}.stats-strip{grid-template-columns:1fr 1fr;}.nb{padding:7px 10px;font-size:.78rem;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <div class="logo-mark">+</div>
+    <span class="logo-text">Medi<b>Care+</b></span>
+  </div>
+  <div class="nav-links">
+    <button class="nb on" id="nb-home" onclick="go('home')">Home</button>
+    <button class="nb" id="nb-login" onclick="go('login')">Patient Login</button>
+    <button class="nb" id="nb-dashboard" onclick="go('dashboard')">Dashboard</button>
+    <button class="nb appt-btn" onclick="go('login')">&#128197; Book Appointment</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="pg show" id="pg-home">
+  <div class="hero">
+    <div class="hero-dots"></div><div class="hero-glow"></div>
+    <div style="position:relative;z-index:1;">
+      <div class="hero-badge">&#129657; Trusted by 50,000+ Patients</div>
+      <h1>Advanced Care,<br><em>Closer to You</em></h1>
+      <p class="hero-sub">World-class specialists, cutting-edge diagnostics and compassionate care all in one place. Book appointments in seconds.</p>
+      <div class="hero-btns">
+        <button class="btn-pri" onclick="go('login')">&#128197; Book Appointment</button>
+        <button class="btn-ghost">Explore Services &darr;</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-label">Hospital at a Glance</div>
+      <div class="hc-stats">
+        <div class="hc-stat"><div class="hc-num">48<span>+</span></div><div class="hc-lbl">Departments</div></div>
+        <div class="hc-stat"><div class="hc-num">320<span>+</span></div><div class="hc-lbl">Specialists</div></div>
+        <div class="hc-stat"><div class="hc-num">98<span>%</span></div><div class="hc-lbl">Satisfaction</div></div>
+        <div class="hc-stat"><div class="hc-num">24<span>/7</span></div><div class="hc-lbl">Emergency</div></div>
+      </div>
+      <div class="hc-label">Available Today</div>
+      <div class="doc-preview">
+        <div class="dp-item"><div class="dp-av" style="background:#dbeafe;">&#129658;</div><div><div class="dp-name">Dr. Priya Sharma</div><div class="dp-spec">Cardiologist</div></div><span class="dp-badge">9:00 AM</span></div>
+        <div class="dp-item"><div class="dp-av" style="background:#ede9fe;">&#129504;</div><div><div class="dp-name">Dr. Raj Mehta</div><div class="dp-spec">Neurologist</div></div><span class="dp-badge">11:30 AM</span></div>
+        <div class="dp-item"><div class="dp-av" style="background:#dcfce7;">&#129460;</div><div><div class="dp-name">Dr. Anita Rao</div><div class="dp-spec">Pediatrician</div></div><span class="dp-badge">2:00 PM</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="ss"><div class="ss-num">50K+</div><div class="ss-lbl">Patients Treated</div></div>
+    <div class="ss"><div class="ss-num">320+</div><div class="ss-lbl">Expert Doctors</div></div>
+    <div class="ss"><div class="ss-num">48</div><div class="ss-lbl">Departments</div></div>
+    <div class="ss"><div class="ss-num">24/7</div><div class="ss-lbl">Emergency Care</div></div>
+  </div>
+
+  <div class="section">
+    <div class="slabel">What We Treat</div>
+    <div class="stitle">Our Departments</div>
+    <div class="ssub">Comprehensive care across all major medical specialties.</div>
+    <div class="dept-grid">
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#dbeafe;">&#10084;&#65039;</div><div class="dept-name">Cardiology</div><div class="dept-cnt">24 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#fce7f3;">&#129504;</div><div class="dept-name">Neurology</div><div class="dept-cnt">18 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#dcfce7;">&#129460;</div><div class="dept-name">Pediatrics</div><div class="dept-cnt">22 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#fef9c3;">&#129440;</div><div class="dept-name">Orthopedics</div><div class="dept-cnt">16 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#ede9fe;">&#128269;</div><div class="dept-name">Ophthalmology</div><div class="dept-cnt">12 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#ffedd5;">&#129658;</div><div class="dept-name">Oncology</div><div class="dept-cnt">20 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#e0faf7;">&#128138;</div><div class="dept-name">Dermatology</div><div class="dept-cnt">14 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#fce7f3;">&#129386;</div><div class="dept-name">Gynecology</div><div class="dept-cnt">19 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#dbeafe;">&#129523;</div><div class="dept-name">Gastroenterology</div><div class="dept-cnt">11 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#dcfce7;">&#129517;</div><div class="dept-name">Pulmonology</div><div class="dept-cnt">13 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#fef9c3;">&#129748;</div><div class="dept-name">Nephrology</div><div class="dept-cnt">10 Specialists</div></div>
+      <div class="dept" onclick="go('login')"><div class="dept-ico" style="background:#fee2e2;">&#127973;</div><div class="dept-name">Emergency</div><div class="dept-cnt">30 Specialists</div></div>
+    </div>
+  </div>
+
+  <div class="section" style="background:#fff;padding-top:3rem;padding-bottom:3rem;">
+    <div class="slabel">Meet Our Team</div>
+    <div class="stitle">Top Specialists</div>
+    <div class="ssub">Board-certified experts with decades of combined experience.</div>
+    <div class="doc-grid">
+
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgdbea" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgdbea)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#1a6fff" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#1a6fff"/><circle cx="110" cy="110" r="5" fill="#1a6fff"/><circle cx="122" cy="110" r="5" fill="#1a6fff"/><path d="M88 120 Q110 130 132 120" stroke="#1a6fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#f5cba7"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#f5cba7" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Priya Sharma</div>
+          <div class="dc-spec">Cardiologist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733; 4.9</span>
+            <span style="color:var(--muted)">15 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgede9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ede9fe"/><stop offset="100%" stop-color="#ddd6fe"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgede9)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#7c3aed" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#7c3aed"/><circle cx="110" cy="110" r="5" fill="#7c3aed"/><circle cx="122" cy="110" r="5" fill="#7c3aed"/><path d="M88 120 Q110 130 132 120" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#c8844c"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#c8844c" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#c8844c"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#c8844c"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Raj Mehta</div>
+          <div class="dc-spec">Neurologist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733; 4.8</span>
+            <span style="color:var(--muted)">12 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgdcfc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#bbf7d0"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgdcfc)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#16a34a" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#16a34a"/><circle cx="110" cy="110" r="5" fill="#16a34a"/><circle cx="122" cy="110" r="5" fill="#16a34a"/><path d="M88 120 Q110 130 132 120" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#f5cba7"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#f5cba7" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Anita Rao</div>
+          <div class="dc-spec">Pediatrician</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; 5.0</span>
+            <span style="color:var(--muted)">10 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#fef9c3,#fef08a);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgfef9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="100%" stop-color="#fef08a"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgfef9)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#d97706" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#d97706"/><circle cx="110" cy="110" r="5" fill="#d97706"/><circle cx="122" cy="110" r="5" fill="#d97706"/><path d="M88 120 Q110 130 132 120" stroke="#d97706" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#a0522d"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#a0522d" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#a0522d"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#a0522d"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Suresh Kumar</div>
+          <div class="dc-spec">Orthopedist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733; 4.7</span>
+            <span style="color:var(--muted)">18 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgfce7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#fbcfe8"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgfce7)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#be185d" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#be185d"/><circle cx="110" cy="110" r="5" fill="#be185d"/><circle cx="122" cy="110" r="5" fill="#be185d"/><path d="M88 120 Q110 130 132 120" stroke="#be185d" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#f5cba7"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#f5cba7" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Meera Joshi</div>
+          <div class="dc-spec">Oncologist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733; 4.9</span>
+            <span style="color:var(--muted)">14 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#e0faf7,#99f6e4);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dge0fa" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0faf7"/><stop offset="100%" stop-color="#99f6e4"/></linearGradient></defs><rect width="220" height="158" fill="url(#dge0fa)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#0d9488" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#0d9488"/><circle cx="110" cy="110" r="5" fill="#0d9488"/><circle cx="122" cy="110" r="5" fill="#0d9488"/><path d="M88 120 Q110 130 132 120" stroke="#0d9488" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#c8844c"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#c8844c" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#c8844c"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#c8844c"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Arun Patel</div>
+          <div class="dc-spec">Dermatologist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733; 4.8</span>
+            <span style="color:var(--muted)">11 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#fce7f3,#fda4af);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgfce7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#fda4af"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgfce7)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#e11d48" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#e11d48"/><circle cx="110" cy="110" r="5" fill="#e11d48"/><circle cx="122" cy="110" r="5" fill="#e11d48"/><path d="M88 120 Q110 130 132 120" stroke="#e11d48" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#f5cba7"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#f5cba7" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#f5cba7"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Kavitha Nair</div>
+          <div class="dc-spec">Gynecologist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733; 5.0</span>
+            <span style="color:var(--muted)">16 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+      <div class="dc-card" onclick="go('login')">
+        <div class="dc-img" style="background:linear-gradient(135deg,#dbeafe,#93c5fd);"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 158" style="width:100%;height:100%"><defs><linearGradient id="dgdbea" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient></defs><rect width="220" height="158" fill="url(#dgdbea)"/><ellipse cx="110" cy="175" rx="55" ry="32" fill="rgba(0,0,0,0.08)"/><rect x="74" y="90" width="72" height="75" rx="12" fill="white"/><rect x="84" y="100" width="52" height="32" rx="6" fill="#1d4ed8" opacity="0.12"/><circle cx="98" cy="110" r="5" fill="#1d4ed8"/><circle cx="110" cy="110" r="5" fill="#1d4ed8"/><circle cx="122" cy="110" r="5" fill="#1d4ed8"/><path d="M88 120 Q110 130 132 120" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="110" cy="68" r="26" fill="#a0522d"/><ellipse cx="101" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><ellipse cx="119" cy="65" rx="3.5" ry="4" fill="#2d1b0e" opacity="0.85"/><path d="M104 74 Q110 80 116 74" stroke="#7a4a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M85 56 Q88 46 110 44 Q132 46 135 56" stroke="#5c3317" stroke-width="2.5" fill="#a0522d" stroke-linecap="round"/><ellipse cx="86" cy="75" rx="6" ry="9" fill="#a0522d"/><ellipse cx="134" cy="75" rx="6" ry="9" fill="#a0522d"/><ellipse cx="128" cy="88" rx="20" ry="13" fill="white" opacity="0.1" transform="rotate(-25,128,88)"/></svg></div>
+        <div class="dc-body">
+          <div class="dc-name">Dr. Vikram Singh</div>
+          <div class="dc-spec">Gastroenterologist</div>
+          <div class="dc-foot">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733; 4.7</span>
+            <span style="color:var(--muted)">13 yrs</span>
+            <button class="bk-btn" onclick="event.stopPropagation();go('login')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-bg">
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div style="font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#4dd9cc;margin-bottom:.5rem;">Why Choose Us</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:2rem;color:#fff;">Healthcare Built Around <em>You</em></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-ico">&#128197;</span><div class="why-title">Easy Booking</div><div class="why-desc">Book appointments 24/7 online. Instant confirmation and SMS reminders sent automatically.</div></div>
+      <div class="why-card"><span class="why-ico">&#128249;</span><div class="why-title">Video Consultations</div><div class="why-desc">Consult top doctors from home via secure HD video calls anytime, anywhere.</div></div>
+      <div class="why-card"><span class="why-ico">&#128203;</span><div class="why-title">Digital Health Records</div><div class="why-desc">All reports, prescriptions and history — secure, encrypted and always accessible.</div></div>
+      <div class="why-card"><span class="why-ico">&#128737;</span><div class="why-title">MFA Security</div><div class="why-desc">Two-factor authentication and HIPAA-compliant encrypted storage for your data.</div></div>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="sf-brand"><strong>MediCare+</strong> &mdash; Your Health, Our Priority &middot; Made with &#10084; for Phanishree N &middot; 24BCS101</div>
+    <div style="color:rgba(255,255,255,.3);font-size:.75rem;">Emergency: 108 &middot; Ambulance: 102</div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="pg" id="pg-login">
+  <div class="auth-bg">
+    <div class="auth-card">
+      <div class="a-logo"><div class="am">+</div><span class="at">Medi<b>Care+</b></span></div>
+      <div class="a-title">Welcome Back</div>
+      <div class="a-sub">Sign in to access your health records, appointments and prescriptions.</div>
+      <div class="err" id="login-err">Please enter your email and password to continue.</div>
+      <div class="fl"><label>Email / Patient ID</label><input type="email" class="fi" id="lemail" placeholder="phanishree@medicare.com"></div>
+      <div class="fl"><label>Password</label><input type="password" class="fi" id="lpass" placeholder="Enter any password"></div>
+      <div class="hint">&#128161; Enter <strong>any email &amp; any password</strong> &mdash; all credentials accepted!</div>
+      <button class="btn-full" onclick="doLogin()">Sign In &rarr;</button>
+      <div class="a-div"><span>or</span></div>
+      <div class="a-foot">New patient? <button class="lnk" onclick="go('home')">Register here &rarr;</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MFA -->
+<div class="pg" id="pg-mfa">
+  <div class="auth-bg">
+    <div class="auth-card">
+      <div class="a-logo"><div class="am">+</div><span class="at">Medi<b>Care+</b></span></div>
+      <div class="a-title">&#128272; Identity Verification</div>
+      <div class="a-sub">For your security, enter the 6-digit code sent to <strong id="mfa-hint">your device</strong></div>
+      <div class="mfa-info">
+        <span class="mii">&#128241;</span>
+        <div class="mfa-txt"><strong>Check your phone!</strong>A secure one-time SMS code has been sent. Expires in 5 minutes. Enter any 6 digits for demo.</div>
+      </div>
+      <div class="err" id="mfa-err">Please enter all 6 digits to continue.</div>
+      <div class="otp-row">
+        <input class="otp-box" id="o1" maxlength="1" oninput="otp(this,'o2')" onkeydown="otpBack(event,this,'')">
+        <input class="otp-box" id="o2" maxlength="1" oninput="otp(this,'o3')" onkeydown="otpBack(event,this,'o1')">
+        <input class="otp-box" id="o3" maxlength="1" oninput="otp(this,'o4')" onkeydown="otpBack(event,this,'o2')">
+        <input class="otp-box" id="o4" maxlength="1" oninput="otp(this,'o5')" onkeydown="otpBack(event,this,'o3')">
+        <input class="otp-box" id="o5" maxlength="1" oninput="otp(this,'o6')" onkeydown="otpBack(event,this,'o4')">
+        <input class="otp-box" id="o6" maxlength="1" oninput="otp(this,'')" onkeydown="otpBack(event,this,'o5')">
+      </div>
+      <button class="btn-full" onclick="doMFA()">Verify &amp; Continue &rarr;</button>
+      <div class="resend">Didn't receive it? <button class="lnk">Resend code</button></div>
+      <div class="a-foot" style="margin-top:.8rem;"><button class="lnk" onclick="go('login')">&larr; Back to login</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="pg" id="pg-dashboard">
+  <div class="dash">
+    <div class="dash-top">
+      <div class="dg">Good Morning, <span id="dash-name">Phanishree!</span><small>24BCS101 &middot; Patient ID: MC-2024-101 &middot; MFA Verified &#9989;</small></div>
+      <button class="signout" onclick="go('home')">Sign out</button>
+    </div>
+    <div class="stats-row">
+      <div class="sc bl"><div class="sc-ic">&#128197;</div><div class="sc-n">8</div><div class="sc-l">Appointments</div></div>
+      <div class="sc tl"><div class="sc-ic">&#128138;</div><div class="sc-n">3</div><div class="sc-l">Prescriptions</div></div>
+      <div class="sc gn"><div class="sc-ic">&#129520;</div><div class="sc-n">12</div><div class="sc-l">Lab Reports</div></div>
+      <div class="sc yl"><div class="sc-ic">&#10084;&#65039;</div><div class="sc-n">98%</div><div class="sc-l">Health Score</div></div>
+    </div>
+    <div class="d-grid">
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+        <div class="dcard">
+          <h3>&#128197; Upcoming Appointments</h3>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#dbeafe;">&#129658;</div><div><div class="arow-name">Dr. Priya Sharma &mdash; Cardiology</div><div class="arow-t">Today, 9:00 AM &middot; Room 204</div></div></div><span class="pill p-td">Today</span></div>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#ede9fe;">&#129504;</div><div><div class="arow-name">Dr. Raj Mehta &mdash; Neurology</div><div class="arow-t">Tomorrow, 11:30 AM &middot; Room 118</div></div></div><span class="pill p-fw">Tomorrow</span></div>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#dcfce7;">&#129460;</div><div><div class="arow-name">Dr. Anita Rao &mdash; Pediatrics</div><div class="arow-t">Mar 6, 2:00 PM &middot; Room 312</div></div></div><span class="pill p-ok">Confirmed</span></div>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#fee2e2;">&#127973;</div><div><div class="arow-name">Emergency Follow-up</div><div class="arow-t">Mar 8, 10:00 AM &middot; Emergency Ward</div></div></div><span class="pill p-ur">Urgent</span></div>
+        </div>
+        <div class="dcard">
+          <h3>&#128203; Recent Lab Reports</h3>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#dbeafe;">&#129514;</div><div><div class="arow-name">Complete Blood Count (CBC)</div><div class="arow-t">Mar 1, 2026 &middot; Pathology Lab</div></div></div><span class="pill p-ok">Normal</span></div>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#fef9c3;">&#129470;</div><div><div class="arow-name">Lipid Profile</div><div class="arow-t">Feb 26, 2026 &middot; Biochemistry</div></div></div><span class="pill p-fw">Review</span></div>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#dcfce7;">&#129520;</div><div><div class="arow-name">Blood Glucose Fasting</div><div class="arow-t">Feb 20, 2026 &middot; Pathology</div></div></div><span class="pill p-ok">Normal</span></div>
+          <div class="arow"><div class="arow-l"><div class="arow-av" style="background:#ede9fe;">&#128316;</div><div><div class="arow-name">Thyroid Function Test</div><div class="arow-t">Feb 15, 2026 &middot; Endocrinology</div></div></div><span class="pill p-ur">Abnormal</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem;">
+        <div class="health-panel">
+          <h3>&#10084;&#65039; Vitals Overview</h3>
+          <div class="vitals-g">
+            <div class="vt"><div class="vt-val">120/80</div><div class="vt-lbl">Blood Pressure</div><span class="vt-st vst-ok">Normal</span></div>
+            <div class="vt"><div class="vt-val">72 bpm</div><div class="vt-lbl">Heart Rate</div><span class="vt-st vst-ok">Normal</span></div>
+            <div class="vt"><div class="vt-val">98.6&#176;F</div><div class="vt-lbl">Temperature</div><span class="vt-st vst-ok">Normal</span></div>
+            <div class="vt"><div class="vt-val">98%</div><div class="vt-lbl">SpO2</div><span class="vt-st vst-w">Watch</span></div>
+          </div>
+          <button class="med-btn">View Full Health Report &rarr;</button>
+        </div>
+        <div class="dcard">
+          <h3>&#128100; Patient Profile</h3>
+          <div class="pr"><span class="pr-k">Name</span><span class="pr-v">Phanishree N</span></div>
+          <div class="pr"><span class="pr-k">Patient ID</span><span class="pr-v">MC-2024-101</span></div>
+          <div class="pr"><span class="pr-k">Roll No</span><span class="pr-v">24BCS101</span></div>
+          <div class="pr"><span class="pr-k">Blood Group</span><span class="pr-v">B+</span></div>
+          <div class="pr"><span class="pr-k">Auth</span><span class="pr-v">Login &rarr; MFA &#10003;</span></div>
+          <div class="pr"><span class="pr-k">Insurance</span><span class="pr-v">&#9989; Active</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer"><strong style="color:#00b5a3">MediCare+</strong> &mdash; Your Health, Our Priority &middot; Phanishree N &middot; 24BCS101</div>
+</div>
+
+<script>
+var pages=["home","login","mfa","dashboard"];
+function go(name){
+  pages.forEach(function(p){
+    document.getElementById("pg-"+p).classList.remove("show");
+    var nb=document.getElementById("nb-"+p);
+    if(nb)nb.classList.remove("on");
+  });
+  document.getElementById("pg-"+name).classList.add("show");
+  var nb=document.getElementById("nb-"+name);
+  if(nb)nb.classList.add("on");
+  window.scrollTo(0,0);
+}
+var loggedEmail="";
+function doLogin(){
+  var e=document.getElementById("lemail").value.trim();
+  var p=document.getElementById("lpass").value;
+  var err=document.getElementById("login-err");
+  if(!e||!p){err.classList.add("show");return;}
+  err.classList.remove("show");
+  loggedEmail=e;
+  document.getElementById("mfa-hint").textContent=e.replace(/(.{2}).*(@.*)/,function(m,a,b){return a+"****"+b;});
+  ["o1","o2","o3","o4","o5","o6"].forEach(function(id){document.getElementById(id).value="";});
+  go("mfa");
+}
+function doMFA(){
+  var code=["o1","o2","o3","o4","o5","o6"].map(function(id){return document.getElementById(id).value;}).join("");
+  var err=document.getElementById("mfa-err");
+  if(code.length<6||!/^[0-9]{6}$/.test(code)){err.classList.add("show");return;}
+  err.classList.remove("show");
+  var name=loggedEmail.split("@")[0];
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById("dash-name").textContent=name+"!";
+  go("dashboard");
+}
+function otp(el,nextId){if(el.value&&nextId)document.getElementById(nextId).focus();}
+function otpBack(e,el,prevId){if(e.key==="Backspace"&&!el.value&&prevId)document.getElementById(prevId).focus();}
+document.getElementById("lpass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
+</script>
+</body>
+</html>
